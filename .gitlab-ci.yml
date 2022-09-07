@@ -1,11 +1,28 @@
-image: alpine:latest
+stages:
+  - build
+  - deploy
 
-pages:
-  stage: deploy
+build:
+  image: node:14.15.3-buster-slim
+  stage: build
   script:
-  - echo 'Nothing to do...'
+    - yarn install
+    - yarn build
   artifacts:
     paths:
-    - public
-  only:
-  - master
+      - build/
+
+pages:
+  image: alpine:latest
+  stage: deploy
+  variables:
+    GIT_STRATEGY: none # Do not clone git repo
+    NODE_ENV: production
+    PUBLIC_URL: https://ruyteks.gitlab.io/my-series-list/
+  script:
+    # Rename the CRA `build` folder to `public`
+    - mv build public
+    - cp public/index.html public/404.html
+  artifacts:
+    paths:
+      - public
