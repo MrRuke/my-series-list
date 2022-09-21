@@ -1,0 +1,9 @@
+.app-uikit {
+  margin: 40px auto;
+  width: 100%;
+}
+
+.app-uikit__input {
+ max-width: 320px;
+ margin: auto;
+}
