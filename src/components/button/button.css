@@ -1,0 +1,35 @@
+.button {
+  display: block;
+}
+
+.button__element {
+  background-color: #fff;
+  border: 2px solid #008cff;
+  outline: none;
+  padding: 0 8px;
+  height: 32px;
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: uppercase;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: color .4s, background-color .4s;
+}
+
+.button__element:hover:not(:disabled) {
+  background-color: #008cff;
+  color: #fff;
+}
+
+.button__element:focus {
+  background-color: #008cff;
+  color: #fff;
+  box-shadow: 0px 0px 4px 0px #008cff;
+}
+
+.button__element:disabled {
+  color: #8b8d8f;
+  border-color: #8b8d8f;
+  opacity: 0.5;
+  cursor: not-allowed;
+}

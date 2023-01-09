@@ -3,7 +3,11 @@
   width: 100%;
 }
 
-.app-uikit__input {
- max-width: 320px;
- margin: auto;
-}
+ .app-uikit__item {
+  max-width: 320px;
+  margin: auto;
+ }
+
+ .app-uikit__item + .app-uikit__item {
+  margin-top: 24px;
+ }
