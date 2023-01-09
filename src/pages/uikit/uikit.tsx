@@ -11,7 +11,11 @@ function UiKit() {
       </div>
 
       <div className="app-uikit__item">
-        <CardComponent />
+        <CardComponent title='card title' />
+      </div>
+
+      <div className="app-uikit__item">
+        <CardComponent title='Nalaollala Nabi' imageSrc='https://doramy.club/wp-content/uploads/2022/10/vysoko-paryashhaya-babochka.jpg' />
       </div>
 
       <div className="app-uikit__item">
@@ -20,7 +24,7 @@ function UiKit() {
         </div>
 
         <div className="app-uikit__item">
-          <ButtonComponent text='disabled button component' isDisabled />
+          <ButtonComponent text='button component' isDisabled />
         </div>
       </div>
     </div>
