@@ -3,7 +3,7 @@ import './search-input.css';
 function SearchInputComponent() {
  return (
   <input
-   type="text"
+   type="search"
    placeholder="Search your movies..."
    className="app-search-input__component" />
  );
