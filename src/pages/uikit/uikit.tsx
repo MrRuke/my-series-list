@@ -1,5 +1,6 @@
 import ButtonComponent from '../../components/button/button';
 import CardComponent from '../../components/card/card';
+import InputComponent from '../../components/input/input';
 import SearchInputComponent from '../../components/search-input/search-input';
 import './uikit.css';
 
@@ -26,6 +27,10 @@ function UiKit() {
         <div className="app-uikit__item">
           <ButtonComponent text='button component' isDisabled />
         </div>
+      </div>
+
+      <div className="app-uikit__item">
+        <InputComponent placeholder='Input placeholder' type='text'/>
       </div>
     </div>
   );

@@ -1,12 +1,13 @@
+import InputComponent from '../input/input';
 import './search-input.css';
 
 function SearchInputComponent() {
- return (
-  <input
-   type="search"
-   placeholder="Search your movies..."
-   className="app-search-input__component" />
- );
+  return (
+    <InputComponent
+      type="search"
+      placeholder="Search your movies..."
+    />
+  );
 }
 
 export default SearchInputComponent;
