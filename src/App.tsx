@@ -1,5 +1,6 @@
 import './App.css';
 import UiKit from './pages/uikit/uikit';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
   return (

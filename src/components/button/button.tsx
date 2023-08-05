@@ -1,4 +1,5 @@
 import './button.css';
+import Button from 'react-bootstrap/Button';
 
 interface ButtonComponentProps {
   text: string;
@@ -6,12 +7,8 @@ interface ButtonComponentProps {
 }
 
 function ButtonComponent({ text, isDisabled = false }: ButtonComponentProps) {
- return (
-  <div className='button'>
-    <button type='button' className='button__element' disabled={isDisabled}>
-      {text}
-    </button>
-  </div>
+  return (
+    <Button variant="primary" disabled={isDisabled}>{text}</Button> 
   );
 }
 

@@ -38,13 +38,11 @@ function UiKit() {
 
         <div className='app-uikit__demo-controls'>
           <div className='app-uikit__demo-control'>
-            <span>Card title</span>
-            <InputComponent placeholder='Type card title' type='text' value={cardTitle} onChange={cardTitleCallback} />
+            <InputComponent label="Card title" placeholder='Type card title' type='text' value={cardTitle} onChange={cardTitleCallback} />
           </div>
 
           <div className='app-uikit__demo-control'>
-            <span>Card image link</span>
-            <InputComponent placeholder='Type card image link' type='text' value={cardImage} onChange={cardImageCallback} />
+            <InputComponent label="Card image link" placeholder='Type card image link' type='text' value={cardImage} onChange={cardImageCallback} />
           </div>
         </div>
       </div>
@@ -56,8 +54,7 @@ function UiKit() {
 
         <div className='app-uikit__demo-controls'>
           <div className='app-uikit__demo-control'>
-            <span>Button text</span>
-            <InputComponent placeholder='Type button text' type='text' value={buttonText} onChange={buttonTextCallback} />
+            <InputComponent placeholder='Type button text' label="button text" type='text' value={buttonText} onChange={buttonTextCallback} />
           </div>
 
           <div className='app-uikit__demo-control'>
