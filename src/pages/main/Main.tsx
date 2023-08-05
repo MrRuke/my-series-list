@@ -11,7 +11,7 @@ function Main() {
   const { movies, isLoading } = useLoadMovies();
   return (
     <>
-      <main>
+      <main className='main'>
         <SearchInput />
 
         <section>
