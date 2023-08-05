@@ -1,11 +1,11 @@
 import './App.css';
-import UiKit from './pages/uikit/uikit';
+import Main from './pages/main/Main';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
   return (
     <div className="App">
-      <UiKit/>
+      <Main/>
     </div>
   );
 }

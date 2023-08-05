@@ -1,8 +1,6 @@
 import { useCallback, useState } from 'react';
-import ButtonComponent from '../../components/button/button';
-import CardComponent from '../../components/card/card';
 import InputComponent from '../../components/input/input';
-import SearchInputComponent from '../../components/search-input/search-input';
+import SearchInputComponent from '../../components/common/search-input/SearchInput';
 import './uikit.css';
 
 function UiKit() {
@@ -33,7 +31,6 @@ function UiKit() {
 
       <div className="app-uikit__demo-wrapper">
         <div className='app-uikit__demo-item'>
-          <CardComponent title={cardTitle} imageSrc={cardImage} />
         </div>
 
         <div className='app-uikit__demo-controls'>
@@ -49,7 +46,6 @@ function UiKit() {
 
       <div className="app-uikit__demo-wrapper">
         <div className='app-uikit__demo-item'>
-          <ButtonComponent text={buttonText} isDisabled={buttonDisabled} />
         </div>
 
         <div className='app-uikit__demo-controls'>
