@@ -1,6 +1,6 @@
 import { MovieModel } from "../models/MovieModel";
 
-export const MOVIES_MOCKS = <MovieModel[]>[
+export const MOVIES_MOCKS: MovieModel[] = [
   {
     id: '1',
     title: 'Card title',

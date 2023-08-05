@@ -8,11 +8,11 @@ function Footer() {
       <p className='footer__copyright'>&copy; 2023 developed by Eduard Rudenko</p>
 
       <div className='footer__links'>
-        <a href="https://gitlab.com/ruyteks" target="_blank" className='footer__link'>
+        <a href="https://gitlab.com/ruyteks" target="_blank" rel="noreferrer" className='footer__link'>
           <FaGitlab />
         </a>
 
-        <a href="https://www.linkedin.com/in/eduard-rudenko/" target="_blank" className='footer__link'>
+        <a href="https://www.linkedin.com/in/eduard-rudenko/" target="_blank" rel="noreferrer" className='footer__link'>
           <FaLinkedin className='footer__link' />
         </a>
       </div>
