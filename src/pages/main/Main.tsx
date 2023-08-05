@@ -8,10 +8,6 @@ import './Main.css';
 function Main() {
   return (
     <>
-      <header>
-        header
-      </header>
-
       <main>
         <SearchInput />
 
@@ -25,10 +21,6 @@ function Main() {
           </Row>
         </section>
       </main>
-
-      <footer>
-        footer
-      </footer>
     </>
   );
 }

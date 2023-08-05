@@ -5,7 +5,15 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 function App() {
   return (
     <div className="App">
-      <Main/>
+      <header>
+        header
+      </header>
+
+      <Main />
+
+      <footer>
+        footer
+      </footer>
     </div>
   );
 }
