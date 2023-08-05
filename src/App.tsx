@@ -1,4 +1,5 @@
 import './App.css';
+import Footer from './components/common/footer/Footer';
 import Main from './pages/main/Main';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
@@ -11,9 +12,7 @@ function App() {
 
       <Main />
 
-      <footer>
-        footer
-      </footer>
+      <Footer />
     </div>
   );
 }
