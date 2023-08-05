@@ -1,0 +1,18 @@
+.header {
+  margin: 12px 0 12px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #c1c1c1;
+}
+
+.header__logo {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.header__company-name {
+  font-size: 14px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-left: 8px;
+}
