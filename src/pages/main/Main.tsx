@@ -6,13 +6,26 @@ import Spinner from 'react-bootstrap/Spinner';
 
 import './Main.css';
 import useLoadMovies from '../../hooks/useLoadMovies';
+import { useCallback, useEffect, useState } from 'react';
 
 function Main() {
   const { movies, isLoading } = useLoadMovies();
+  const [visibleMovies, setVisibleMovies] = useState(movies);
+
+  useEffect(() => {
+    setVisibleMovies(movies);
+  }, [movies]);
+
+  const handleSearch = useCallback((searchQuery: string) => {
+    setVisibleMovies(movies.filter(item => item.title.toLowerCase().includes(searchQuery)));
+  }, [movies, setVisibleMovies]);
+
   return (
     <>
       <main className='main'>
-        <SearchInput />
+        <SearchInput
+          onChange={handleSearch}
+        />
 
         <section>
           {isLoading && (
@@ -25,7 +38,7 @@ function Main() {
 
           {!isLoading && (
             <Row xs={2} md={4} className="g-4">
-              {movies.map((e) => (
+              {visibleMovies.map((e) => (
                 <Col key={e.id}>
                   <MovieCard movie={e} />
                 </Col>

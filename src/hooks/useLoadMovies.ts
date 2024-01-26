@@ -18,6 +18,7 @@ const useLoadMovies = () => {
   return {
     movies,
     isLoading,
+    setMovies,
   }
 }
 

@@ -10,4 +10,6 @@ const createMovieMock = (card?: Partial<MovieModel>) => {
   };
 };
 
-export const MOVIES_MOCKS: MovieModel[] = Array.from({ length: 50 }).map((_, index) => createMovieMock({ id: index.toString() }));
+export const MOVIES_MOCKS: MovieModel[] = Array
+  .from({ length: 50 })
+  .map((_, index) => createMovieMock({ id: index.toString(), title: index % 3 === 0 ? `Card title ${index}` : 'Card title Nemo' }));
