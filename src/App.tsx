@@ -5,9 +5,18 @@ import Main from './pages/main/Main';
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
 import 'bootstrap/dist/css/bootstrap.min.css';
+import { useCallback, useState } from 'react';
+import { MovieModel } from './models/MovieModel';
+import MovieDetails from './pages/movie_details/MovieDetails';
 
 function App() {
+  const [openedMovie, setOpenedMovie] = useState<MovieModel | null>(null);
+
   const NotFound = () => <div>404 Not found</div>;
+
+  const handleOpenMovie = useCallback((movie: MovieModel) => {
+    setOpenedMovie(movie);
+  }, []);
 
   return (
     <div className="App">
@@ -15,7 +24,8 @@ function App() {
         <Header />
 
         <Routes>
-          <Route path="/" element={<Main />} />
+          <Route path="/" element={<Main onOpenMovie={handleOpenMovie}/>} />
+          {openedMovie && (<Route path="/movie" element={<MovieDetails movie={openedMovie} />} />)}
           <Route path="*" element={<NotFound />} />
         </Routes>
 
