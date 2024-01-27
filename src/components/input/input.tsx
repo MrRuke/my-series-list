@@ -1,4 +1,4 @@
-import { HTMLInputTypeAttribute, useCallback, useDeferredValue, useEffect, useState } from 'react';
+import { HTMLInputTypeAttribute, useCallback } from 'react';
 import './input.css';
 import Form from 'react-bootstrap/Form';
 
@@ -6,25 +6,27 @@ interface InputComponentProps {
   type: HTMLInputTypeAttribute;
   placeholder: string;
   label?: string;
+  name?: string;
+  required?: boolean;
   onChange?: (value: string) => void;
 }
 
-function InputComponent({ type, placeholder, label, onChange }: InputComponentProps) {
-  const [inputValue, setInputValue] = useState('');
-  const deferredInputValue = useDeferredValue(inputValue);
-
-  useEffect(() => {
-    onChange && onChange(deferredInputValue.toLowerCase());
-  }, [deferredInputValue, onChange]);
-
+function InputComponent({ type, name, placeholder, label, required, onChange }: InputComponentProps) {
   const onChangeCallback = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    setInputValue((event.target as HTMLInputElement).value ?? '');
-  }, []);
+    onChange && onChange(((event.target as HTMLInputElement).value ?? '').toLowerCase());
+  }, [onChange]);
 
   return (
     <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-      <Form.Label>{label}</Form.Label>
-      <Form.Control type={type} value={inputValue} placeholder={placeholder} onChange={onChangeCallback} />
+      {label && <Form.Label>{label}</Form.Label>}
+      
+      <Form.Control
+        type={type}
+        placeholder={placeholder}
+        name={name}
+        required={required}
+        onChange={onChangeCallback}
+      />
     </Form.Group>
   )
 }

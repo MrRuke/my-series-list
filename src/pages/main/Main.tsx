@@ -3,10 +3,14 @@ import SearchInput from '../../components/common/search-input/SearchInput';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Spinner from 'react-bootstrap/Spinner';
+import { v4 as uuidv4 } from 'uuid';
 
 import './Main.css';
 import useLoadMovies from '../../hooks/useLoadMovies';
 import { useCallback, useEffect, useState } from 'react';
+import CardCreateForm from '../../components/card_create_form/CardCreateForm';
+import { MovieModel } from '../../models/MovieModel';
+import Accordion from 'react-bootstrap/esm/Accordion';
 
 function Main() {
   const { movies, isLoading } = useLoadMovies();
@@ -20,9 +24,30 @@ function Main() {
     setVisibleMovies(movies.filter(item => item.title.toLowerCase().includes(searchQuery)));
   }, [movies, setVisibleMovies]);
 
+  const handleCreateCard = useCallback((values: Omit<MovieModel, 'id'>) => {
+    setVisibleMovies((prev) => {
+      return [...prev, {
+        id: uuidv4(),
+        ...values,
+      }];
+    })
+  }, []);
+
   return (
     <>
       <main className='main'>
+        <Accordion className="mb-3" defaultActiveKey="0">
+          <Accordion.Item eventKey="0">
+            <Accordion.Header>Temporary create form component</Accordion.Header>
+
+            <Accordion.Body>
+              <CardCreateForm
+                onChange={handleCreateCard}
+              />
+            </Accordion.Body>
+          </Accordion.Item>
+        </Accordion>
+
         <SearchInput
           onChange={handleSearch}
         />
