@@ -12,7 +12,6 @@ function CardCreateForm({ onChange }: CardCreateFormProps) {
   const [formData, setFormData] = useState({
     title: '',
     description: '',
-    image: '',
   });
 
   const handleInputChange = (field: string) => (value: string) => {
@@ -24,6 +23,10 @@ function CardCreateForm({ onChange }: CardCreateFormProps) {
     const formData = new FormData(event.target);
     const values = Object.fromEntries(formData.entries()) as Omit<MovieModel, 'id'>;
     onChange && onChange(values);
+    setFormData({
+      title: '',
+      description: '',
+    });
     // Обработка данных формы
   };
 
@@ -52,7 +55,6 @@ function CardCreateForm({ onChange }: CardCreateFormProps) {
         label='image'
         placeholder='image'
         name='image'
-        required
         onChange={handleInputChange('image')}
       />
 
