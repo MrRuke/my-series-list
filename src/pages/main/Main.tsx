@@ -26,10 +26,10 @@ function Main() {
 
   const handleCreateCard = useCallback((values: Omit<MovieModel, 'id'>) => {
     setVisibleMovies((prev) => {
-      return [...prev, {
+      return [{
         id: uuidv4(),
         ...values,
-      }];
+      }, ...prev];
     })
   }, []);
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import InputComponent from '../input/input';
 import './CardCreateForm.css';
 import { MovieModel } from '../../models/MovieModel';
@@ -9,7 +9,7 @@ interface CardCreateFormProps {
 }
 
 function CardCreateForm({ onChange }: CardCreateFormProps) {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<Omit<MovieModel, 'id'>>({
     title: '',
     description: '',
   });
@@ -18,7 +18,7 @@ function CardCreateForm({ onChange }: CardCreateFormProps) {
     setFormData({ ...formData, [field]: value });
   };
 
-  const handleSubmit = (event: React.ChangeEvent<HTMLFormElement>) => {
+  const handleSubmit = useCallback((event: React.ChangeEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.target);
     const values = Object.fromEntries(formData.entries()) as Omit<MovieModel, 'id'>;
@@ -26,9 +26,9 @@ function CardCreateForm({ onChange }: CardCreateFormProps) {
     setFormData({
       title: '',
       description: '',
+      image: undefined,
     });
-    // Обработка данных формы
-  };
+  }, [onChange]);
 
   return (
     <form onSubmit={handleSubmit}>
@@ -37,6 +37,7 @@ function CardCreateForm({ onChange }: CardCreateFormProps) {
         label='title'
         placeholder='title'
         name='title'
+        value={formData.title}
         required
         onChange={handleInputChange('title')}
       />
@@ -46,6 +47,7 @@ function CardCreateForm({ onChange }: CardCreateFormProps) {
         label='description'
         placeholder='description'
         name='description'
+        value={formData.description}
         required
         onChange={handleInputChange('description')}
       />
@@ -55,6 +57,7 @@ function CardCreateForm({ onChange }: CardCreateFormProps) {
         label='image'
         placeholder='image'
         name='image'
+        value={formData.image}
         onChange={handleInputChange('image')}
       />
 
