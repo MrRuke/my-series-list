@@ -1,0 +1,9 @@
+.movie-card {
+  width: 100%;
+}
+
+.movie-card__delete-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}

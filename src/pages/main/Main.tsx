@@ -13,7 +13,7 @@ import { MovieModel } from '../../models/MovieModel';
 import Accordion from 'react-bootstrap/esm/Accordion';
 
 function Main() {
-  const { movies, isLoading } = useLoadMovies();
+  const { movies, isLoading, setMovies } = useLoadMovies();
   const [visibleMovies, setVisibleMovies] = useState(movies);
 
   useEffect(() => {
@@ -32,6 +32,10 @@ function Main() {
       }, ...prev];
     })
   }, []);
+
+  const handleDeleteCard = useCallback((id: string) => {
+    setMovies((prev) => prev.filter(item => item.id !== id));
+  }, [setMovies]);
 
   return (
     <>
@@ -65,7 +69,7 @@ function Main() {
             <Row xs={1} sm={2} md={3} lg={4} className="g-4">
               {visibleMovies.map((e) => (
                 <Col key={e.id}>
-                  <MovieCard movie={e} />
+                  <MovieCard movie={e} onDelete={handleDeleteCard}/>
                 </Col>
               ))}
             </Row>
