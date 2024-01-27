@@ -62,7 +62,7 @@ function Main() {
           )}
 
           {!isLoading && (
-            <Row xs={2} md={4} className="g-4">
+            <Row xs={1} sm={2} md={3} lg={4} className="g-4">
               {visibleMovies.map((e) => (
                 <Col key={e.id}>
                   <MovieCard movie={e} />
