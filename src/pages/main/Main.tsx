@@ -11,11 +11,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { MovieModel } from '../../models/MovieModel';
 import CardCreateFormDialog from '../../components/card_create_form_dialog/CardCreateFormDialog';
 import Button from 'react-bootstrap/esm/Button';
+import DeleteConfirmDialog from '../../components/delete_confirm_dialog/DeleteConfirmDialog';
 
 function Main() {
   const { movies, isLoading, setMovies } = useLoadMovies();
   const [visibleMovies, setVisibleMovies] = useState(movies);
   const [isShowAddCardDialog, setIsShowAddCardDialog] = useState(false);
+  const [intentionToDeleteId, setIntentionToDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     setVisibleMovies(movies);
@@ -38,7 +40,12 @@ function Main() {
 
   const handleDeleteCard = useCallback((id: string) => {
     setMovies((prev) => prev.filter(item => item.id !== id));
+    setIntentionToDeleteId(null);
   }, [setMovies]);
+
+  const handleIntentionToDelete = useCallback((id: string) => {
+    setIntentionToDeleteId(id);
+  }, []);
 
   const handleToggleCreateDialog = useCallback(() => {
     setIsShowAddCardDialog((prev) => !prev);
@@ -51,6 +58,13 @@ function Main() {
           <CardCreateFormDialog
             onChange={handleCreateCard}
             onClose={handleToggleCreateDialog}
+          />
+        )}
+
+        {intentionToDeleteId && (
+          <DeleteConfirmDialog
+            onSubmit={() => handleDeleteCard(intentionToDeleteId)}
+            onClose={() => setIntentionToDeleteId(null)}
           />
         )}
 
@@ -80,7 +94,7 @@ function Main() {
             <Row xs={1} sm={2} md={3} lg={4} className="g-4">
               {visibleMovies.map((e) => (
                 <Col key={e.id}>
-                  <MovieCard movie={e} onDelete={handleDeleteCard} />
+                  <MovieCard movie={e} onDelete={handleIntentionToDelete} />
                 </Col>
               ))}
             </Row>
