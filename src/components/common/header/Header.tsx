@@ -1,15 +1,16 @@
 import './Header.css';
 import { PiTelevisionSimpleBold } from "react-icons/pi";
+import { Link } from "react-router-dom";
 
 
 function Header() {
   return (
     <header className='header'>
-      <a href="/" className='header__logo-link'>
+      <Link to="/" className='header__logo-link'>
         <PiTelevisionSimpleBold size={32} />
 
         <span className='header__company-name'>Rudekk</span>
-      </a>
+      </Link>
     </header>
   );
 }
