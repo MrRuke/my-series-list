@@ -21,6 +21,7 @@ export const moviesSlice = createSlice({
     addMovie: (state, action: PayloadAction<MovieModelNoId>) => {
       state.movies.push({
         ...action.payload,
+        createdDate: new Date().toISOString(),
         id: uuidv4(),
       });
     },
