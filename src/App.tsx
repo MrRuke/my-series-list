@@ -12,8 +12,6 @@ import { useDispatch } from 'react-redux';
 import { AppDispatch } from './store/store';
 import { fetchMovies } from './api/fetch_movies';
 
-const baseName = process.env.PUBLIC_URL;
-
 function App() {
   const [openedMovie, setOpenedMovie] = useState<MovieModel | null>(null);
   const dispatch = useDispatch<AppDispatch>();
@@ -30,7 +28,7 @@ function App() {
 
   return (
     <div className="App">
-      <Router basename={baseName}>
+      <Router basename={process.env.PUBLIC_URL}>
         <Header />
 
         <Routes>

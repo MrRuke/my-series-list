@@ -16,11 +16,10 @@ pages:
   image: alpine:latest
   stage: deploy
   variables:
-    GIT_STRATEGY: none # Do not clone git repo
+    GIT_STRATEGY: none
     NODE_ENV: production
-    PUBLIC_URL: https://ruyteks.gitlab.io/my-series-list/
+    PUBLIC_URL: /my-series-list
   script:
-    # Rename the CRA `build` folder to `public`
     - mv build public
     - cp public/index.html public/404.html
   artifacts:
