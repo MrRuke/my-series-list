@@ -5,18 +5,20 @@ import Main from './pages/main/Main';
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MovieModel } from './models/MovieModel';
 import MovieDetails from './pages/movie_details/MovieDetails';
-import { useSelector } from './hooks/useSelector';
 import { useDispatch } from 'react-redux';
-import { decrement, increment } from './store/counterReducer';
-
+import { AppDispatch } from './store/store';
+import { fetchMovies } from './api/fetch_movies';
 
 function App() {
   const [openedMovie, setOpenedMovie] = useState<MovieModel | null>(null);
-  const count = useSelector((state) => state.counter.value);
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
+
+  useEffect(() => {
+    dispatch(fetchMovies());
+  }, [dispatch]);
 
   const NotFound = () => <div>404 Not found</div>;
 
@@ -28,10 +30,6 @@ function App() {
     <div className="App">
       <Router>
         <Header />
-
-        счетч {count}
-        <button onClick={() => dispatch(increment())}>Увеличить</button>
-      <button onClick={() => dispatch(decrement())}>Уменьшить</button>
 
         <Routes>
           <Route path="/" element={<Main onOpenMovie={handleOpenMovie}/>} />

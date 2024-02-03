@@ -1,16 +1,16 @@
 import Modal from 'react-bootstrap/esm/Modal';
-import { MovieModel } from '../../models/MovieModel';
 import Button from 'react-bootstrap/esm/Button';
 import { useCallback, useState } from 'react';
 import InputComponent from '../input/input';
+import { MovieModelNoId } from '../../models/MovieModelNoId';
 
 interface CardCreateFormDialogProps {
-  onChange?: (result: Omit<MovieModel, 'id'>) => void,
+  onChange?: (result: MovieModelNoId) => void,
   onClose: () => void;
 }
 
 function CardCreateFormDialog({ onChange, onClose }: CardCreateFormDialogProps) {
-  const [formData, setFormData] = useState<Omit<MovieModel, 'id'>>({
+  const [formData, setFormData] = useState<MovieModelNoId>({
     title: '',
     description: '',
   });
@@ -22,7 +22,7 @@ function CardCreateFormDialog({ onChange, onClose }: CardCreateFormDialogProps) 
   const handleSubmit = useCallback((event: React.ChangeEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.target);
-    const values = Object.fromEntries(formData.entries()) as Omit<MovieModel, 'id'>;
+    const values = Object.fromEntries(formData.entries()) as MovieModelNoId;
     onChange && onChange(values);
     setFormData({
       title: '',
