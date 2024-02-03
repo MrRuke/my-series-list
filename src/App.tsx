@@ -2,7 +2,7 @@ import './App.css';
 import Footer from './components/common/footer/Footer';
 import Header from './components/common/header/Header';
 import Main from './pages/main/Main';
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { HashRouter as Router, Route, Routes } from "react-router-dom";
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useCallback, useEffect, useState } from 'react';
@@ -28,7 +28,7 @@ function App() {
 
   return (
     <div className="App">
-      <Router basename={process.env.PUBLIC_URL}>
+      <Router>
         <Header />
 
         <Routes>
