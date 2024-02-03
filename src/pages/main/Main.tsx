@@ -17,11 +17,8 @@ import { addMovie, removeMovie } from '../../store/moviesReducer';
 import { MovieModelNoId } from '../../models/MovieModelNoId';
 import { useSelectorIsLoading, useSelectorMovies } from '../../store/selectors';
 
-interface MainProps {
-  onOpenMovie: (movie: MovieModel) => void;
-}
 
-function Main({ onOpenMovie }: MainProps) {
+function Main() {
   const movies = useSelectorMovies();
   const isLoading = useSelectorIsLoading();
   const dispatch = useDispatch<AppDispatch>()
@@ -63,9 +60,8 @@ function Main({ onOpenMovie }: MainProps) {
   }, []);
 
   const handleOpenMovie = useCallback((movie: MovieModel) => {
-    onOpenMovie(movie);
-    navigate('/movie');
-  }, [onOpenMovie, navigate]);
+    navigate(`/movie/${movie.id}`);
+  }, [navigate]);
 
   return (
     <>
