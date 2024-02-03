@@ -3,11 +3,9 @@ import SearchInput from '../../components/common/search-input/SearchInput';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Spinner from 'react-bootstrap/Spinner';
-import { useNavigate } from "react-router-dom";
 
 import './Main.css';
 import { useCallback, useEffect, useState } from 'react';
-import { MovieModel } from '../../models/MovieModel';
 import CardCreateFormDialog from '../../components/card_create_form_dialog/CardCreateFormDialog';
 import Button from 'react-bootstrap/esm/Button';
 import DeleteConfirmDialog from '../../components/delete_confirm_dialog/DeleteConfirmDialog';
@@ -22,7 +20,6 @@ function Main() {
   const movies = useSelectorMovies();
   const isLoading = useSelectorIsLoading();
   const dispatch = useDispatch<AppDispatch>()
-  const navigate = useNavigate();;
 
   const [visibleMovies, setVisibleMovies] = useState(movies);
   const [searchQuery, setSearchQuery] = useState('');
@@ -58,10 +55,6 @@ function Main() {
   const handleToggleCreateDialog = useCallback(() => {
     setIsShowAddCardDialog((prev) => !prev);
   }, []);
-
-  const handleOpenMovie = useCallback((movie: MovieModel) => {
-    navigate(`/movie/${movie.id}`);
-  }, [navigate]);
 
   return (
     <>
@@ -105,7 +98,7 @@ function Main() {
             <Row xs={1} sm={2} md={3} lg={4} className="g-4">
               {visibleMovies.map((e) => (
                 <Col key={e.id}>
-                  <MovieCard movie={e} onDelete={handleIntentionToDelete} onOpen={handleOpenMovie} />
+                  <MovieCard movie={e} onDelete={handleIntentionToDelete} />
                 </Col>
               ))}
             </Row>
