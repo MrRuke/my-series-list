@@ -2,6 +2,7 @@
   "name": "my-series-list",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://ruyteks.gitlab.io/my-series-list",
   "dependencies": {
     "@reduxjs/toolkit": "^2.1.0",
     "@testing-library/jest-dom": "^5.16.5",

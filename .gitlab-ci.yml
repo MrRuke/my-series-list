@@ -18,7 +18,7 @@ pages:
   variables:
     GIT_STRATEGY: none
     NODE_ENV: production
-    PUBLIC_URL: /my-series-list
+    PUBLIC_URL: https://ruyteks.gitlab.io/my-series-list/
   script:
     - mv build public
     - cp public/index.html public/404.html
