@@ -7,3 +7,16 @@
   top: 15px;
   right: 15px;
 }
+
+.movie-card__text {
+  overflow: hidden;
+  height: 72px;
+  line-height: 24px;
+}
+
+.movie-card__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  height: 24px;
+}

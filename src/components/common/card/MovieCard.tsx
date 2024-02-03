@@ -18,9 +18,9 @@ function MovieCard({ movie, onDelete, onOpen }: MovieCardProps) {
       <Card.Img variant="top" src={movie.image?.length ? movie.image : noImageUrl} />
 
       <Card.Body>
-        <Card.Title>{movie.title}</Card.Title>
+        <Card.Title className="movie-card__title" title={movie.title}>{movie.title}</Card.Title>
 
-        <Card.Text>
+        <Card.Text className="movie-card__text">
           {movie.description}
         </Card.Text>
 
@@ -36,7 +36,7 @@ function MovieCard({ movie, onDelete, onOpen }: MovieCardProps) {
           />
         </Button>
 
-        <Button variant="outline-primary" onClick={() => onOpen(movie)}>Go somewhere</Button>
+        <Button className="w-100" variant="outline-primary" size="sm" onClick={() => onOpen(movie)}>Open movie</Button>
       </Card.Body>
     </Card>
   );
