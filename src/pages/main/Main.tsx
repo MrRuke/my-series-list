@@ -92,12 +92,11 @@ function Main({ onOpenMovie }: MainProps) {
           type='button'
           variant='outline-primary'
           onClick={() => handleToggleCreateDialog()}
-          className='mb-3'
         >
           + Add new item
         </Button>
 
-        <section>
+        <section className='mt-5'>
           {isLoading && (
             <div className='main__spinner'>
               <Spinner animation="border" role="status">
@@ -116,9 +115,15 @@ function Main({ onOpenMovie }: MainProps) {
             </Row>
           )}
 
-          {!isLoading && searchQuery.length > 0 && visibleMovies.length === 0 && (
-            <div>
-              No any results, change search query
+          {!isLoading && visibleMovies.length === 0 && (
+            <div className="main__empty-text">
+              <span>
+                No any results.
+              </span>
+
+              {searchQuery.length > 0 && (
+                <span>&nbsp;Change search query</span>
+              )}
             </div>
           )}
         </section>

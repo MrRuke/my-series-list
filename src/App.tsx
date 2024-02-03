@@ -11,6 +11,7 @@ import MovieDetails from './pages/movie_details/MovieDetails';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from './store/store';
 import { fetchMovies } from './api/fetch_movies';
+import NotFound from './components/common/not-found/NotFound';
 
 function App() {
   const [openedMovie, setOpenedMovie] = useState<MovieModel | null>(null);
@@ -19,8 +20,6 @@ function App() {
   useEffect(() => {
     dispatch(fetchMovies());
   }, [dispatch]);
-
-  const NotFound = () => <div>404 Not found</div>;
 
   const handleOpenMovie = useCallback((movie: MovieModel) => {
     setOpenedMovie(movie);

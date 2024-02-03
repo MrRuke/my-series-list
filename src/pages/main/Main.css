@@ -7,3 +7,9 @@
   justify-content: center;
   margin: 80px 0;
 }
+
+.main__empty-text {
+  font-size: 14px;
+  color: #878787;
+  font-weight: 600;
+}
