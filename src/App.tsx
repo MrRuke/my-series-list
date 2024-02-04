@@ -20,15 +20,17 @@ function App() {
   }, [dispatch]);
 
   return (
-    <div className="App">
+    <div className="App d-flex flex-column p-2 m-auto min-vh-100">
       <Router>
         <Header />
 
-        <Routes>
-          <Route path="/" element={<Main />} />
-          <Route path="/movie/:id" element={<MovieDetails />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <main className='mt-4 mb-4'>
+          <Routes>
+            <Route path="/" element={<Main />} />
+            <Route path="/movie/:id" element={<MovieDetails />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
 
         <Footer />
       </Router>

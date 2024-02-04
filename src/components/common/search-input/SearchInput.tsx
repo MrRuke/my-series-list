@@ -1,5 +1,4 @@
 import InputComponent from '../../input/input';
-import './SearchInput.css';
 
 interface SearchInputProps {
   onChange?: (value: string) => void;

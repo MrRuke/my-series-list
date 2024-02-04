@@ -4,7 +4,6 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Spinner from 'react-bootstrap/Spinner';
 
-import './Main.css';
 import { useCallback, useEffect, useState } from 'react';
 import CardCreateFormDialog from '../../components/card_create_form_dialog/CardCreateFormDialog';
 import Button from 'react-bootstrap/esm/Button';
@@ -58,7 +57,7 @@ function Main() {
 
   return (
     <>
-      <main className='main'>
+      <div className='main'>
         {isShowAddCardDialog && (
           <CardCreateFormDialog
             onChange={handleCreateCard}
@@ -87,7 +86,7 @@ function Main() {
 
         <section className='mt-5'>
           {isLoading && (
-            <div className='main__spinner'>
+            <div className='d-flex justify-content-center'>
               <Spinner animation="border" role="status">
                 <span className="visually-hidden">Loading...</span>
               </Spinner>
@@ -105,7 +104,7 @@ function Main() {
           )}
 
           {!isLoading && visibleMovies.length === 0 && (
-            <div className="main__empty-text">
+            <div className="fw-bold text-black-50">
               <span>
                 No any results.
               </span>
@@ -116,7 +115,7 @@ function Main() {
             </div>
           )}
         </section>
-      </main>
+      </div>
     </>
   );
 }

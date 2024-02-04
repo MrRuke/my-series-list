@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 function NotFound() {
   return (
-    <section className='not-found'>
+    <section className="not-found d-flex flex-column justify-content-center align-items-center">
       <h3>404</h3>
 
       <p>

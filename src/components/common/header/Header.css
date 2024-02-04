@@ -1,6 +1,4 @@
 .header {
-  padding-bottom: 12px;
-  margin-top: 12px;
   border-bottom: 1px solid #c1c1c1;
 }
 
@@ -14,7 +12,6 @@
   font-size: 14px;
   text-transform: uppercase;
   font-weight: 600;
-  margin-left: 8px;
 }
 
 .header__logo {
