@@ -21,7 +21,7 @@ function MovieDetails() {
       </Link>
 
       <div>
-        <Image src={imageUrl} thumbnail />
+        <Image src={movie.fullImage ? movie.fullImage : imageUrl} thumbnail />
       </div>
 
       <h2>
