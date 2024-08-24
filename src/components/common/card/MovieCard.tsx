@@ -15,7 +15,7 @@ const noImageUrl = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22286%22%
 
 function MovieCard({ movie, onDelete }: MovieCardProps) {
   return (
-    <Card className='movie-card'>
+    <Card className='movie-card' id={movie.id}>
       <Card.Img variant="top" src={movie.image?.length ? movie.image : noImageUrl} />
 
       <Card.Body>
