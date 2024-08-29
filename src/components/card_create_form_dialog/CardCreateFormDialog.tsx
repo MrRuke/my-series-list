@@ -22,7 +22,7 @@ function CardCreateFormDialog({ onChange, onClose }: CardCreateFormDialogProps) 
   const handleSubmit = useCallback((event: React.ChangeEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.target);
-    const values = Object.fromEntries(formData.entries()) as MovieModelNoId;
+    const values = Object.fromEntries(formData.entries()) as unknown as MovieModelNoId;
     onChange && onChange(values);
     setFormData({
       title: '',

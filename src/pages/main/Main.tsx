@@ -10,9 +10,10 @@ import Button from 'react-bootstrap/esm/Button';
 import DeleteConfirmDialog from '../../components/delete_confirm_dialog/DeleteConfirmDialog';
 import { AppDispatch } from '../../store/store';
 import { useDispatch } from 'react-redux';
-import { addMovie, removeMovie } from '../../store/moviesReducer';
+import { addMovie, removeMovie, likeMovie } from '../../store/moviesReducer';
 import { MovieModelNoId } from '../../models/MovieModelNoId';
 import { useSelectorIsLoading, useSelectorMovies } from '../../store/selectors';
+import { fetchLikeMovie } from '../../api/fetch_movies';
 
 
 function Main() {
@@ -54,6 +55,14 @@ function Main() {
   const handleToggleCreateDialog = useCallback(() => {
     setIsShowAddCardDialog((prev) => !prev);
   }, []);
+
+  
+  const handleLikeCard = useCallback((id: string) => {
+    console.log('lie', id);
+    fetchLikeMovie(id).then(() => {
+      dispatch(likeMovie(id));
+    });
+  }, [dispatch]);
 
   return (
     <>
@@ -97,7 +106,7 @@ function Main() {
             <Row xs={1} sm={2} md={3} lg={4} className="g-4">
               {visibleMovies.map((e) => (
                 <Col key={e.id}>
-                  <MovieCard movie={e} onDelete={handleIntentionToDelete} />
+                  <MovieCard movie={e} onDelete={handleIntentionToDelete} onLike={handleLikeCard}/>
                 </Col>
               ))}
             </Row>

@@ -3,9 +3,19 @@
 }
 
 .movie-card__delete-button {
+  display: flex!important;
+  align-items: center;
   position: absolute;
   top: 15px;
   right: 15px;
+}
+
+.movie-card__like-button {
+  display: flex!important;
+  align-items: center;
+  position: absolute;
+  top: 15px;
+  right: 55px;
 }
 
 .movie-card__text {

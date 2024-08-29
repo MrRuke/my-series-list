@@ -37,12 +37,25 @@ export const fetchMoviesOriginal = fetch(
         title: item.title,
         image: `http://image.tmdb.org/t/p/w500/${item.backdrop_path}`,
         fullImage: `http://image.tmdb.org/t/p/w500/${item.poster_path}`,
-        createdDate: item.release_date,
+        createdDate: item.release_date ?? new Date().toISOString(),
         description: item.overview,
       } as MovieModel;
     });
   })
   .catch((err) => console.error(err));
+const options2 = {
+  method: "POST",
+  headers: {
+    accept: "application/json",
+    "content-type": "application/json",
+    Authorization: `Bearer ${API_KEY}`,
+  },
+};
+export const fetchLikeMovie = (id: string) =>
+  fetch(`https://api.themoviedb.org/3/account/${id}/watchlist`, options2)
+    .then((response) => response.json())
+    .then((response) => console.log(response))
+    .catch((err) => console.error(err));
 
 export interface Model {
   results: Result[];

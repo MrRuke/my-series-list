@@ -11,7 +11,7 @@ import { useDispatch } from 'react-redux';
 import { AppDispatch } from './store/store';
 import { fetchMovies, fetchMoviesOriginal } from './api/fetch_movies';
 import NotFound from './components/common/not-found/NotFound';
-import { addMovie } from './store/moviesReducer';
+import { addMovie, setMovies } from './store/moviesReducer';
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();
@@ -22,9 +22,12 @@ function App() {
 
   useEffect(() => {
     fetchMoviesOriginal.then(res => {
-      res?.map(item => {
-        dispatch(addMovie(item));
-      })
+      if(res) {
+        dispatch(setMovies(res));
+      }
+      // res?.map(item => {
+      //   dispatch(addMovie(item));
+      // })
     })
   }, [dispatch]);
 

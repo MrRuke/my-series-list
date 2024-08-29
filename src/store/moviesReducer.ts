@@ -1,8 +1,8 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { MovieModel } from '../models/MovieModel';
-import { fetchMovies } from '../api/fetch_movies';
-import { v4 as uuidv4 } from 'uuid';
-import { MovieModelNoId } from '../models/MovieModelNoId';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { MovieModel } from "../models/MovieModel";
+import { fetchMovies } from "../api/fetch_movies";
+import { v4 as uuidv4 } from "uuid";
+import { MovieModelNoId } from "../models/MovieModelNoId";
 
 interface MoviesState {
   movies: MovieModel[];
@@ -11,11 +11,11 @@ interface MoviesState {
 
 const initialState: MoviesState = {
   movies: [],
-  isLoading: false
+  isLoading: false,
 };
 
 export const moviesSlice = createSlice({
-  name: 'movies',
+  name: "movies",
   initialState,
   reducers: {
     addMovie: (state, action: PayloadAction<MovieModelNoId>) => {
@@ -25,9 +25,21 @@ export const moviesSlice = createSlice({
         id: uuidv4(),
       });
     },
+    setMovies: (state, action: PayloadAction<MovieModel[]>) => {
+      state.movies = action.payload;
+    },
     removeMovie: (state, action: PayloadAction<string>) => {
-      state.movies = state.movies.filter(movie => movie.id !== action.payload);
-    }
+      state.movies = state.movies.filter(
+        (movie) => movie.id !== action.payload
+      );
+    },
+    likeMovie: (state, action: PayloadAction<string>) => {
+      const index = state.movies.findIndex(item => item.id === action.payload);
+      const item = state.movies[index];
+      if (item) {
+        item.isLiked = !item.isLiked;
+      }
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -44,6 +56,6 @@ export const moviesSlice = createSlice({
   },
 });
 
-export const { addMovie, removeMovie } = moviesSlice.actions;
+export const { addMovie, removeMovie, setMovies, likeMovie } = moviesSlice.actions;
 
 export default moviesSlice.reducer;

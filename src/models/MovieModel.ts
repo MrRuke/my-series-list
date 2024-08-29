@@ -5,4 +5,5 @@ export interface MovieModel {
   fullImage?: string;
   createdDate: string;
   description: string,
+  isLiked?: boolean;
 }
