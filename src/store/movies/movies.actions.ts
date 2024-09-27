@@ -1,10 +1,11 @@
 import { ThunkAction } from "redux-thunk";
 import { getMovies, markMovieAsFavorite } from "../../api/api";
 import { likeMovie, setMovies } from "./movies.reducer";
-import { UnknownAction } from "@reduxjs/toolkit";
+import { PayloadAction } from "@reduxjs/toolkit";
+import { RootState } from "../store";
 
 export const markMovieAsFavoriteThunk =
-  (id: string): ThunkAction<void, any, unknown, UnknownAction> =>
+  (id: string): ThunkAction<void, RootState, unknown, PayloadAction<unknown>> =>
   async (dispatch) => {
     try {
       await markMovieAsFavorite(id);
@@ -15,7 +16,8 @@ export const markMovieAsFavoriteThunk =
   };
 
 export const getMoviesThunk =
-  (): ThunkAction<void, any, unknown, UnknownAction> => async (dispatch) => {
+  (): ThunkAction<void, RootState, unknown, PayloadAction<unknown>> =>
+  async (dispatch) => {
     try {
       const movies = await getMovies();
       dispatch(setMovies(movies));
