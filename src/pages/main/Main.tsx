@@ -89,15 +89,15 @@ function Main() {
           />
         )}
 
-        <SearchInput onChange={handleSearch} />
+        {/* <SearchInput onChange={handleSearch} /> */}
 
-        <Button
+        {/* <Button
           type="button"
           variant="outline-primary"
           onClick={() => handleToggleCreateDialog()}
         >
           + Add new item
-        </Button>
+        </Button> */}
 
         <section className="mt-5">
           {isLoading && (
