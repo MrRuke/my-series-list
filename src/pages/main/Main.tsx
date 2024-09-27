@@ -12,8 +12,8 @@ import { AppDispatch } from "../../store/store";
 import { useDispatch } from "react-redux";
 import { addMovie, removeMovie } from "../../store/movies/movies.reducer";
 import { MovieModelNoId } from "../../models/MovieModelNoId";
-import { useSelectorIsLoading, useSelectorMovies } from "../../store/movies/movies.selectors";
 import { markMovieAsFavoriteThunk } from "../../store/movies/movies.actions";
+import { useSelectorIsLoading, useSelectorMovies } from "../../store/movies/movies.selectors";
 
 function Main() {
   const movies = useSelectorMovies();

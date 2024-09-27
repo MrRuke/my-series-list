@@ -5,7 +5,7 @@ import { PayloadAction } from "@reduxjs/toolkit";
 import { RootState } from "../store";
 
 export const markMovieAsFavoriteThunk =
-  (id: string): ThunkAction<void, RootState, unknown, PayloadAction<unknown>> =>
+  (id: string): ThunkAction<void, RootState, unknown, PayloadAction<string>> =>
   async (dispatch) => {
     try {
       await markMovieAsFavorite(id);
