@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import moviesReducer from './moviesReducer';
+import moviesReducer from './movies/movies.reducer';
 
 export const store = configureStore({
   reducer: {

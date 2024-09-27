@@ -10,7 +10,7 @@ import MovieDetails from "./pages/movie_details/MovieDetails";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "./store/store";
 import NotFound from "./components/common/not-found/NotFound";
-import { getMoviesThunk } from "./store/actions";
+import { getMoviesThunk } from "./store/movies/movies.actions";
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();

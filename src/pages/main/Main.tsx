@@ -10,10 +10,10 @@ import Button from "react-bootstrap/esm/Button";
 import DeleteConfirmDialog from "../../components/delete_confirm_dialog/DeleteConfirmDialog";
 import { AppDispatch } from "../../store/store";
 import { useDispatch } from "react-redux";
-import { addMovie, removeMovie } from "../../store/moviesReducer";
+import { addMovie, removeMovie } from "../../store/movies/movies.reducer";
 import { MovieModelNoId } from "../../models/MovieModelNoId";
-import { useSelectorIsLoading, useSelectorMovies } from "../../store/selectors";
-import { markMovieAsFavoriteThunk } from "../../store/actions";
+import { useSelectorIsLoading, useSelectorMovies } from "../../store/movies/movies.selectors";
+import { markMovieAsFavoriteThunk } from "../../store/movies/movies.actions";
 
 function Main() {
   const movies = useSelectorMovies();

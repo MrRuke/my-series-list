@@ -1,6 +1,6 @@
 import { ThunkAction } from "redux-thunk";
-import { getMovies, markMovieAsFavorite } from "../api/api";
-import { likeMovie, setMovies } from "./moviesReducer";
+import { getMovies, markMovieAsFavorite } from "../../api/api";
+import { likeMovie, setMovies } from "./movies.reducer";
 import { UnknownAction } from "@reduxjs/toolkit";
 
 export const markMovieAsFavoriteThunk =

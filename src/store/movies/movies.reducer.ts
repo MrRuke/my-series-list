@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { MovieModel } from "../models/MovieModel";
+import { MovieModel } from "../../models/MovieModel";
 import { v4 as uuidv4 } from "uuid";
-import { MovieModelNoId } from "../models/MovieModelNoId";
+import { MovieModelNoId } from "../../models/MovieModelNoId";
 
 interface MoviesState {
   movies: MovieModel[];

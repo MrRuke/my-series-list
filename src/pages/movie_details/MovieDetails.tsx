@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { useSelectorMovieById } from "../../store/selectors";
+import { useSelectorMovieById } from "../../store/movies/movies.selectors";
 import NotFound from "../../components/common/not-found/NotFound";
 import Image from "react-bootstrap/Image";
 import { formatDateToCustomType } from "../../utils/formatDateToCustomType";

@@ -1,5 +1,5 @@
 import { TypedUseSelectorHook, useSelector as rawUseSelector } from 'react-redux';
-import { RootState } from "./store";
+import { RootState } from "../store";
 import { useMemo } from 'react';
 
 const useSelector: TypedUseSelectorHook<RootState> = rawUseSelector;
