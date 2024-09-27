@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 import MovieDetails from './pages/movie_details/MovieDetails';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from './store/store';
-import { fetchMovies, fetchMoviesOriginal } from './api/fetch_movies';
+import { fetchMovies } from './api/fetch_movies';
 import NotFound from './components/common/not-found/NotFound';
 import { addMovie, setMovies } from './store/moviesReducer';
 
@@ -21,7 +21,7 @@ function App() {
   }, [dispatch]);
 
   useEffect(() => {
-    fetchMoviesOriginal.then(res => {
+    fetchMovies.then(res => {
       if(res) {
         dispatch(setMovies(res));
       }

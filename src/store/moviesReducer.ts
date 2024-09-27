@@ -41,19 +41,19 @@ export const moviesSlice = createSlice({
       }
     },
   },
-  extraReducers: (builder) => {
-    builder
-      .addCase(fetchMovies.pending, (state) => {
-        state.isLoading = true;
-      })
-      .addCase(fetchMovies.fulfilled, (state, action) => {
-        state.movies = action.payload;
-        state.isLoading = false;
-      })
-      .addCase(fetchMovies.rejected, (state) => {
-        state.isLoading = false;
-      });
-  },
+  // extraReducers: (builder) => {
+  //   builder
+  //     .addCase(fetchMovies.pending, (state) => {
+  //       state.isLoading = true;
+  //     })
+  //     .addCase(fetchMovies.fulfilled, (state, action) => {
+  //       state.movies = action.payload;
+  //       state.isLoading = false;
+  //     })
+  //     .addCase(fetchMovies.rejected, (state) => {
+  //       state.isLoading = false;
+  //     });
+  // },
 });
 
 export const { addMovie, removeMovie, setMovies, likeMovie } = moviesSlice.actions;

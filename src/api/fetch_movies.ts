@@ -1,20 +1,5 @@
-import { createAsyncThunk } from "@reduxjs/toolkit";
 import { MovieModel } from "../models/MovieModel";
-import { MOVIES_MOCKS } from "../mocks/movies-mocks";
-import { API_KEY } from "./config";
-
-export const fetchMovies = createAsyncThunk<MovieModel[]>(
-  "movies/fetchMovies",
-  async () => {
-    const response = await new Promise<MovieModel[]>((resolve) => {
-      setTimeout(() => {
-        resolve(MOVIES_MOCKS);
-      }, 500);
-    });
-
-    return response;
-  }
-);
+import { API_ACCOUNT_ID, API_KEY } from "./config";
 
 const options = {
   method: "GET",
@@ -24,7 +9,7 @@ const options = {
   },
 };
 
-export const fetchMoviesOriginal = fetch(
+export const fetchMovies = fetch(
   "https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&page=1&sort_by=popularity.desc",
   options
 )
@@ -43,6 +28,7 @@ export const fetchMoviesOriginal = fetch(
     });
   })
   .catch((err) => console.error(err));
+
 const options2 = {
   method: "POST",
   headers: {
@@ -52,7 +38,10 @@ const options2 = {
   },
 };
 export const fetchLikeMovie = (id: string) =>
-  fetch(`https://api.themoviedb.org/3/account/${id}/watchlist`, options2)
+  fetch(`https://api.themoviedb.org/3/account/${API_ACCOUNT_ID}/favorite`, {
+    ...options2,
+    body: JSON.stringify({ media_type: "movie", media_id: id, favorite: true }),
+  })
     .then((response) => response.json())
     .then((response) => console.log(response))
     .catch((err) => console.error(err));
