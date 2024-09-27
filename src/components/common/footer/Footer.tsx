@@ -5,7 +5,7 @@ import { FaGitlab, FaLinkedin } from "react-icons/fa6";
 function Footer() {
   return (
     <footer className='footer'>
-      <p className='footer__copyright'>&copy; 2023 developed by Eduard Rudenko</p>
+      <p className='footer__copyright'>&copy; 2024 developed by Eduard Rudenko</p>
 
       <div className='footer__links'>
         <a href="https://gitlab.com/ruyteks" target="_blank" rel="noreferrer" className='footer__link'>
