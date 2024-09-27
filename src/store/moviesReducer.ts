@@ -1,6 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { MovieModel } from "../models/MovieModel";
-import { fetchMovies } from "../api/fetch_movies";
 import { v4 as uuidv4 } from "uuid";
 import { MovieModelNoId } from "../models/MovieModelNoId";
 

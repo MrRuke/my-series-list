@@ -13,7 +13,7 @@ import { useDispatch } from 'react-redux';
 import { addMovie, removeMovie, likeMovie } from '../../store/moviesReducer';
 import { MovieModelNoId } from '../../models/MovieModelNoId';
 import { useSelectorIsLoading, useSelectorMovies } from '../../store/selectors';
-import { fetchLikeMovie } from '../../api/fetch_movies';
+import { markMovieAsFavorite } from '../../api/api';
 
 
 function Main() {
@@ -58,8 +58,7 @@ function Main() {
 
   
   const handleLikeCard = useCallback((id: string) => {
-    console.log('lie', id);
-    fetchLikeMovie(id).then(() => {
+    markMovieAsFavorite(id).then(() => {
       dispatch(likeMovie(id));
     });
   }, [dispatch]);
