@@ -9,26 +9,14 @@ import { useEffect } from "react";
 import MovieDetails from "./pages/movie_details/MovieDetails";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "./store/store";
-import { getMovies } from "./api/api";
 import NotFound from "./components/common/not-found/NotFound";
-import { setMovies } from "./store/moviesReducer";
+import { getMoviesThunk } from "./store/actions";
 
 function App() {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    // dispatch(fetchMovies());
-  }, [dispatch]);
-
-  useEffect(() => {
-    getMovies().then((res) => {
-      if (res) {
-        dispatch(setMovies(res));
-      }
-      // res?.map(item => {
-      //   dispatch(addMovie(item));
-      // })
-    });
+    dispatch(getMoviesThunk());
   }, [dispatch]);
 
   return (
