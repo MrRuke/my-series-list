@@ -1,6 +1,5 @@
-import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
-import { PiHeartDuotone, PiHeartFill, PiTrashSimpleBold } from "react-icons/pi";
+import { PiHeartDuotone, PiHeartFill } from "react-icons/pi";
 
 import "./MovieCard.css";
 import { MovieModel } from "../../../models/MovieModel";
@@ -30,26 +29,16 @@ function MovieCard({ movie, onDelete, onLike }: MovieCardProps) {
 
         <Card.Text className="movie-card__text">{movie.description}</Card.Text>
 
-        <Button
-          type="submit"
-          variant="outline-danger"
-          active={movie.isLiked}
-          size="sm"
-          onClick={() => onLike(movie.id)}
+        <button
           className="movie-card__like-button"
+          onClick={() => onLike(movie.id)}
         >
-          { movie.isLiked ? <PiHeartFill size={14} /> : <PiHeartDuotone size={14} />}
-        </Button>
-
-        <Button
-          type="submit"
-          variant="outline-danger"
-          size="sm"
-          onClick={() => onDelete(movie.id)}
-          className="movie-card__delete-button"
-        >
-          <PiTrashSimpleBold size={14} />
-        </Button>
+          {movie.isLiked ? (
+            <PiHeartFill size={14} />
+          ) : (
+            <PiHeartDuotone size={14} />
+          )}
+        </button>
 
         <Link
           to={`/movie/${movie.id}`}
