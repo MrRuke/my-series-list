@@ -1,5 +1,8 @@
 .header {
   border-bottom: 1px solid #c1c1c1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .header__logo-link {
@@ -16,4 +19,15 @@
 
 .header__logo {
   width: 32px;
+}
+
+.header__right-panel {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header__language-selector {
+  max-width: 120px;
 }
