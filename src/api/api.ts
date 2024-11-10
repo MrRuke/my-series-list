@@ -2,7 +2,7 @@ import { MovieModel } from "../models/MovieModel";
 import { MovieFavoriteRequest, MovieResponse } from "./apiModels";
 import { apiRequest } from "../utils/apiRequest";
 
-const API_ACCOUNT_ID = process.env.API_ACCOUNT_ID;
+const API_ACCOUNT_ID = import.meta.env.VITE_API_ACCOUNT_ID;
 
 export const getMovies = async (): Promise<MovieModel[]> => {
   const data = await apiRequest<MovieResponse>(

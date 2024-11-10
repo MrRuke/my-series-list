@@ -1,26 +1,24 @@
+image: node:18-alpine
+
 stages:
   - build
   - deploy
 
+before_script:
+  - npm install
+
 build:
-  image: node:14.15.3-buster-slim
   stage: build
   script:
-    - npm install
     - npm run build
   artifacts:
     paths:
-      - build/
+      - dist
 
-pages:
-  image: alpine:latest
+deploy:
   stage: deploy
-  variables:
-    GIT_STRATEGY: none
-    NODE_ENV: production
-    PUBLIC_URL: https://ruyteks.gitlab.io/my-series-list/
   script:
-    - mv build public
+    - mv dist/* public/
     - cp public/index.html public/404.html
   artifacts:
     paths:
