@@ -1,5 +1,4 @@
-import { API_KEY } from "../config";
-
+const API_KEY = process.env.API_KEY;
 const API_URL = "https://api.themoviedb.org/3";
 
 export const apiRequest = async <T, B = undefined>(
